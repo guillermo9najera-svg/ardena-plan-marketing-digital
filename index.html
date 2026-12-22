@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan interactivo Ardena 2027</title>
+<meta name="claude:search" content="Plan de marketing digital interactivo para Ardena en 2027, en español. Se explora un calendario de campañas, webinars y ferias, se simulan presupuesto y MQL con controles deslizantes, se comprueba si un lead cuenta como MQL y se marcan las tareas de los primeros 30 días. Fondo azul marino con bandas de color. También: marketing plan, calculadora de leads, media plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--up:#142050;--line:#34427d;--ink:#fff;--soft:#c3cbea;--a:#7488ff;--b:#4fc1c6;--c:#ff7355;--y:#f7e463}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(32px,4vw,60px) max(16px,calc((100vw - 1200px)/2),4vw)}
+section:nth-of-type(even){background:var(--up)}
+h1,h2,h3,b.n{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:22ch}h2{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:12px}h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+a{color:var(--y)}.soft{color:var(--soft)}small,.sm{font-size:14px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button{font:500 15px "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+button[aria-pressed=true]{background:var(--y);color:#0b1433;border-color:var(--y)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(8px,calc((100vw - 1216px)/2),3.4vw)}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 10px;font-size:15px}nav a:hover{color:var(--y)}
+.tag{display:inline-block;background:var(--y);color:#0b1433;font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px;vertical-align:middle}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+/* calendario */
+#cal{margin:22px 0 0}
+.mes,.lane{display:grid;grid-template-columns:170px minmax(0,1fr);align-items:center}
+.mes div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:14px;color:var(--soft)}
+.lane{min-height:50px;border-top:1px solid var(--line)}.lane>span{font-weight:500}
+.track{position:relative;height:50px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8.3333%)}
+.track button{position:absolute;top:3px;min-height:44px;padding:0;border:0;border-radius:6px;background:var(--k);color:#0b1433;font-weight:700;overflow:hidden;white-space:nowrap}
+.track button.dot{width:26px;margin-left:-13px;background:none}.track button.dot::before{content:"";position:absolute;left:4px;top:13px;width:18px;height:18px;background:var(--k);transform:rotate(45deg)}
+.track button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}.track button.dot[aria-pressed=true]{box-shadow:none}.track button.dot[aria-pressed=true]::before{box-shadow:0 0 0 3px #fff}
+#det{margin-top:18px;border-top:3px solid var(--k,var(--y));padding-top:14px;min-height:150px}
+/* simulador */
+.sim{display:grid;gap:36px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:22px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font:700 18px "Red Hat Display",system-ui,sans-serif;padding:0;margin-bottom:6px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 104px;gap:12px;align-items:center;min-height:48px;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--y);margin:0}
+input[type=number]{width:100%;height:44px;font:16px "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px;padding:0 8px;text-align:right}
+.out{position:sticky;top:66px;align-self:start}
+b.n{display:block;font-size:clamp(60px,9vw,104px);font-weight:800;color:var(--y)}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 22px}.k b{display:block;font:700 24px/1.2 "Red Hat Display",system-ui,sans-serif}
+.bar{display:grid;grid-template-columns:112px minmax(0,1fr) 44px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}.bar i{display:block;height:22px;border-radius:3px;background:var(--k)}.bar b{text-align:right}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.chk input{width:24px;height:24px;margin:0;accent-color:var(--y)}
+.chk:has(:checked) span{color:var(--soft)}
+#ver{font:700 22px/1.3 "Red Hat Display",system-ui,sans-serif;margin-top:14px}
+progress{width:100%;height:14px;accent-color:var(--y)}
+dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:0;color:var(--soft)}
+@media(max-width:760px){.mes,.lane{grid-template-columns:minmax(0,1fr)}.mes>span{display:none}.lane{padding-top:8px}.sim{grid-template-columns:minmax(0,1fr)}.out{position:static;order:-1}.mes div{font-size:13px}.f{grid-template-columns:minmax(0,1fr) 104px}.f input[type=range]{grid-column:1/-1;grid-row:2}.track button:not(.dot){font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header>
+<h1>Plan de marketing digital de Ardena 2027</h1>
+<p style="margin-top:14px">Unos 260 leads cualificados por marketing (MQL) en un año, con 160.000 € de gasto externo y tres campañas sucesivas. Toca cualquier barra o rombo para ver qué se hace.</p>
+<p class="sm"><span class="tag">Supuesto</span> marca lo que es hipótesis: servicios, presupuesto y objetivos se han fijado solo con información pública.</p>
+<div class="row" id="fil" role="group" aria-label="Filtrar calendario"></div>
+<div id="cal"></div><div id="det" aria-live="polite"></div>
+</header>
+<nav aria-label="Secciones"><a href="#campanas">Campañas</a><a href="#simulador">Simulador</a><a href="#partida">Punto de partida</a><a href="#canales">Canales</a><a href="#mql">Qué es un MQL</a><a href="#seguimiento">Seguimiento</a><a href="#tareas">30 días</a></nav>
+
+<section id="campanas"><h2>Cada campaña parte de una prueba que Ardena ya tiene</h2>
+<p>El cliente prioritario es una biotecnológica o farmacéutica de Europa o Estados Unidos con una molécula entre preclínica y fase II. <span class="tag">Supuesto</span> Debe validarlo el equipo comercial.</p>
+<div class="grid" id="cam" style="margin-top:22px"></div>
+<p class="sm soft" style="margin-top:20px">OEB-5 es la banda de contención para compuestos muy potentes. CMC es el área de química, fabricación y controles.</p></section>
+
+<section id="simulador"><h2>Cambia los números y mira cuántos MQL salen</h2>
+<p><span class="tag">Supuesto</span> Todas las cifras son hipótesis. Sustitúyelas por los datos reales de Ardena cuando los tengas.</p>
+<div class="row" id="pre" role="group" aria-label="Escenarios"></div><p class="sm soft" id="pred" style="margin-top:8px"></p>
+<div class="sim"><div id="ctl"></div><div class="out"><div aria-live="polite"><b class="n" id="o-mql"></b><span>MQL en el año</span></div><div class="k" id="kp"></div><h3>MQL por canal</h3><div id="ch"></div><h3 style="margin-top:20px">MQL acumulados</h3><div id="q"></div><button id="cop" style="margin-top:14px">Copiar este escenario</button> <span id="copm" class="sm" role="status"></span></div></div>
+<p class="sm soft">El gasto no incluye salarios, stands, viajes ni licencias del CRM. Vídeo, diseño, SEO, material y reserva suman al gasto, pero no cambian los MQL del cálculo. Referencia B2B general para LinkedIn: <a href="https://digitalapplied.com/blog/linkedin-ads-benchmarks-2026-cpc-ctr-cvr-industry">202 $ por lead de media ponderada y 376 $ para el anunciante mediano</a>, sin dato específico de farma. Las demás tasas son estimaciones propias.</p></section>
+
+<section id="partida"><h2>Hay pruebas técnicas sólidas que la web aprovecha a medias</h2>
+<div class="grid" style="margin-top:20px"><div><h3>A favor</h3><ul>
+<li>Un solo equipo de proyecto para <a href="https://ardena.com/faq/">principio activo, producto terminado, nanomedicina y bioanálisis</a>.</li>
+<li><a href="https://www.fiercepharma.com/manufacturing/ardenas-us-plant-buy-pays-cdmo-weathers-rough-geopolitical-waters">Más de 100 programas de nanomedicina</a>, unos 30 en clínica.</li>
+<li>Un <a href="https://ardena.com/news/ardena-launches-online-biomarker-catalogue/">catálogo de biomarcadores</a> que ya permite pedir presupuesto.</li>
+<li><a href="https://ardena.com/news/25-years-of-ardena-pamplona/">25 años de experiencia en Pamplona</a> con compuestos potentes y secado por atomización.</li></ul></div>
+<div><h3>Por mejorar</h3><ul>
+<li>Ninguno de los ocho <a href="https://ardena.com/case-studies/">casos de estudio</a> trata de nanomedicina, a juzgar por los títulos.</li>
+<li>El catálogo aparece con 228 biomarcadores en la nota de prensa y con 218 en <a href="https://ardena.com/services/bioanalysis/biomarkers/">su página</a>.</li>
+<li>La llamada a la acción más repetida en las páginas revisadas es hablar con un experto. Falta un paso intermedio para quien aún compara.</li></ul></div>
+<div><h3>Mercado</h3><ul>
+<li><a href="https://cordenpharma.com/content/uploads/2025/08/CordenPharma-LNPs-Nanomedicine-Brochure-2025.pdf">CordenPharma</a> también se presenta como proveedor integral en nanopartículas y ofrece kits de inicio. «Servicio integrado» no basta para diferenciarse.</li>
+<li>Los clientes miran primero el historial regulatorio y luego comparan finalistas, según el creador de un buscador de CDMO citado por <a href="https://www.outsourcedpharma.com/doc/insights-into-how-sponsors-search-today-for-cdmos-0001">Outsourced Pharma</a>.</li></ul></div></div></section>
+
+<section id="canales"><h2>Una entrevista con un experto alimenta todos los canales</h2>
+<p>De cada entrevista salen una página, un artículo, dos vídeos cortos, varias publicaciones y un webinar.</p>
+<div class="grid" style="margin-top:20px"><div><h3>Lo que produce cada campaña</h3><ul>
+<li>Una página de servicio renovada, con historial regulatorio, datos técnicos, preguntas frecuentes y dos llamadas a la acción.</li>
+<li>Un caso de estudio nuevo. El de nanomedicina es el más urgente.</li>
+<li>Dos webinars con expertos y, si es posible, un cliente o socio.</li>
+<li>Una guía descargable, tres artículos y cuatro vídeos cortos.</li>
+<li>Una presentación comercial y una ficha para ferias.</li></ul></div>
+<div><h3>Captar</h3><dl><dt>LinkedIn Ads</dt><dd>Por empresa y función: contenido técnico, después webinar o guía, y al final reunión para quien ya ha interactuado.</dd><dt>Google Ads</dt><dd>Solo búsquedas con intención de contratar, como «LNP CDMO», «HPAPI manufacturing» o «biomarker assay CRO». Se excluyen empleo, formación y estudiantes.</dd><dt>SEO</dt><dd>Una página principal por servicio y respuestas claras a dudas técnicas, que también facilitan que los asistentes de IA citen a Ardena.</dd></dl></div>
+<div><h3>Convencer</h3><dl><dt>LinkedIn orgánico</dt><dd>Tres publicaciones semanales y apoyo a cuatro o cinco expertos para que publiquen con su propia voz.</dd><dt>Correo</dt><dd>Cuatro mensajes por campaña, según lo descargado.</dd><dt>YouTube</dt><dd>Webinars por capítulos y visitas a planta, con el editor de vídeo.</dd><dt>Reddit</dt><dd>Expertos identificados como empleados que resuelven dudas. Sin publicidad encubierta y con medición aparte.</dd><dt>Notas de prensa</dt><dd>Solo para novedades de servicio reales.</dd></dl></div></div></section>
+
+<section id="mql"><h2>¿Este lead cuenta como MQL?</h2><p>Marca lo que cumple. Hacen falta las tres condiciones. <span class="tag">Supuesto</span> La definición debe acordarse con ventas.</p>
+<div style="max-width:760px" id="mq"></div><div id="ver" role="status"></div></section>
+
+<section id="seguimiento"><h2>Cada desvío tiene una respuesta prevista</h2><p>Los resultados se revisan cada mes con ventas. El dinero se mueve cada trimestre hacia lo que genera MQL aceptados.</p>
+<div class="grid" style="margin-top:20px"><div><h3>Si no se cumple</h3><dl>
+<dt>MQL acumulados: 35 en marzo, 100 en junio, 162 en septiembre y 262 en diciembre</dt><dd>Revisar oferta y segmentación antes de subir la inversión.</dd>
+<dt>35 % de MQL aceptados por ventas</dt><dd>Ajustar con ventas la definición de MQL.</dd>
+<dt>300 € por lead en LinkedIn</dt><dd>Por encima de 450 € durante cuatro semanas, parar y cambiar el anuncio o la oferta.</dd>
+<dt>Primer contacto de ventas en un día laborable</dt><dd>Avisos automáticos y repaso semanal de pendientes.</dd></dl></div>
+<div><h3>Riesgos</h3><dl><dt>Los expertos no tienen tiempo</dt><dd>Una entrevista de 45 minutos al mes por campaña, con preguntas previas y un solo turno de revisión.</dd><dt>La confidencialidad bloquea los casos</dt><dd>Pedir permiso desde enero y preparar versiones sin nombre del cliente.</dd><dt>Muchos leads y poca calidad</dt><dd>Informar de MQL aceptados y propuestas, no solo de formularios.</dd><dt>El ciclo de venta es largo</dt><dd>Las propuestas de 2027 pueden cerrarse en 2028: el informe incluye el valor en negociación.</dd><dt>Mensajes técnicos incorrectos</dt><dd>Nada se publica sin el visto bueno del experto y, si procede, de regulatorio.</dd></dl></div></div></section>
+
+<section id="tareas"><h2>Primeros 30 días</h2><p id="tp"></p><progress id="pb" max="8" value="0" aria-label="Tareas hechas"></progress><div id="tl" style="margin-top:14px"></div><p class="sm soft" style="margin-top:12px">Lo que marques y los números del simulador se guardan solo en este navegador.</p></section>
+<footer class="sm soft">Preparado el 22 de diciembre de 2026. Fechas de ferias: <a href="https://ardena.com/events/">Somerset Connect</a>, <a href="https://visionlifesciences.com/insights/biotech-pharma-conferences-2027">BIO-Europe Spring y BIO</a>, <a href="https://www.s-ge.com/export/en/events/swiss-pavilion/cphi-worldwide-2027">CPHI</a>, <a href="https://www.aapsnewsmagazine.org/aaps/pharmsci/future-annual-events">PharmSci 360</a> y <a href="https://informaconnect.com/bioeurope/">BIO-Europe</a>.</footer>
+<script>{
+const $=i=>document.getElementById(i),fmt=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'}),
+A='var(--a)',B='var(--b)',C='var(--c)',Y='var(--y)',G='#c3cbea';
+const M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const pos=d=>{const[m,x]=d.split('-').map(Number);return(m-1+(x-1)/new Date(2027,m,0).getDate())/12*100},day=d=>{const[m,x]=d.split('-').map(Number);return x+' '+M[m-1]};
+const feria='Campaña de citas seis semanas antes, contenido propio durante el evento y seguimiento en 48 horas.',sup=' <span class="tag">Supuesto</span>';
+// g: grupo, l: carril, c: color
+const E=[
+{id:'prep',g:'c',l:'Preparación',n:'Preparación',s:'01-04',e:'02-05',c:G,t:'Medición, acuerdo con ventas y primeras entrevistas. Por eso el primer trimestre solo aspira a 35 MQL.'},
+{id:'bio',g:'c',l:'Biomarcadores',n:'Biomarcadores',s:'02-08',e:'04-30',c:A,t:'Comprueba en minutos si tu biomarcador ya está cubierto. Se apoya en el catálogo en línea y en dos webinars. LinkedIn Ads: 18.000 €.'+sup},
+{id:'nano',g:'c',l:'Nanomedicina',n:'Nanomedicina',s:'04-15',e:'07-31',c:B,t:'Criba tu formulación gastando muy poco material. Necesita un caso de estudio nuevo antes de abril. LinkedIn Ads: 22.000 €.'+sup},
+{id:'pot',g:'c',l:'Potentes y poco solubles',n:'Potentes',s:'09-01',e:'11-30',c:C,t:'Del principio activo potente a la cápsula dentro del mismo grupo. Agosto queda para producir el contenido. LinkedIn Ads: 20.000 €.'+sup},
+{id:'ads',g:'c',l:'Google Ads',n:'Google Ads, búsquedas con intención de contratar',s:'02-15',e:'12-15',c:G,t:'Presencia continua en búsquedas de proveedores, con 24.000 € en el año.'+sup},
+...[['03-11',1,'biomarcadores',A],['04-22',2,'biomarcadores',A],['05-20',1,'nanomedicina',B],['07-01',2,'nanomedicina',B],['09-23',1,'potentes y poco solubles',C],['10-21',2,'potentes y poco solubles',C]].map(([s,k,n,c],i)=>({id:'w'+i,g:'w',l:'Webinars',n:`Webinar ${k} de ${n}`,s,e:s,c,t:'Experto de Ardena y, si es posible, un cliente o socio. Objetivo: 120 inscritos y 12 MQL. Después se edita por capítulos para YouTube. Fecha propuesta.'+sup})),
+{id:'som',g:'f',l:'Ferias',n:'Somerset Connect, Nueva Jersey',s:'02-25',e:'02-25',c:Y,t:'Jornada de Ardena para consultores del sector. Es la única cita de 2027 que ya figura en su agenda. No cuenta en el objetivo de 40 MQL de ferias.'},
+{id:'spr',g:'f',l:'Ferias',n:'BIO-Europe Spring, Lyon',s:'04-05',e:'04-07',c:Y,t:feria+' Asistencia propuesta, sin confirmar.'+sup},
+{id:'bin',g:'f',l:'Ferias',n:'BIO, Filadelfia',s:'06-07',e:'06-10',c:Y,t:feria+' Asistencia propuesta, sin confirmar.'+sup},
+{id:'be',g:'f',l:'Más ferias',n:'BIO-Europe, Estocolmo',s:'10-25',e:'10-27',c:G,t:'Opcional, solo si ventas la prioriza: cae dos semanas antes de CPHI. No está en el cálculo de MQL.'+sup},
+{id:'cph',g:'f',l:'Ferias',n:'CPHI, Fráncfort',s:'11-09',e:'11-11',c:Y,t:feria+' Asistencia propuesta, sin confirmar.'+sup},
+{id:'aap',g:'f',l:'Más ferias',n:'PharmSci 360, Anaheim',s:'11-14',e:'11-17',c:Y,t:feria+' Asistencia propuesta, sin confirmar.'+sup}];
+let fil='t',sel='bio';
+const F=[['t','Todo'],['c','Campañas'],['w','Webinars'],['f','Ferias']];
+function cal(){
+ $('fil').innerHTML=F.map(([k,n])=>`<button id="f-${k}" data-f="${k}" aria-pressed="${fil===k}">${n}</button>`).join('');
+ const v=E.filter(e=>fil==='t'||e.g===fil),ls=[...new Set(v.map(e=>e.l))];
+ $('cal').innerHTML=`<div class="mes"><span></span><div>${M.map(m=>`<span>${m}</span>`).join('')}</div></div>`+ls.map(l=>`<div class="lane"><span>${l}</span><div class="track">${v.filter(e=>e.l===l).map(e=>{const p=pos(e.s),w=pos(e.e)-p,dot=e.g!=='c';return`<button id="e-${e.id}" data-e="${e.id}" class="${dot?'dot':''}" aria-pressed="${sel===e.id}" aria-label="${e.n}, ${rng(e)}" title="${e.n}" style="--k:${e.c};left:${p}%;${dot?'':`width:${w}%`}">${dot?'':mes(e)}</button>`}).join('')}</div></div>`).join('');det()}
+const mes=e=>e.id==='prep'?'ene':M[+e.s.slice(0,2)-1]+' a '+M[+e.e.slice(0,2)-1];
+const rng=e=>e.s===e.e?day(e.s):day(e.s)+' a '+day(e.e);
+function det(){const e=E.find(x=>x.id===sel);$('det').style.setProperty('--k',e.c);$('det').innerHTML=`<h3>${e.n}</h3><p class="soft">${rng(e)} de 2027</p><p>${e.t}</p>`}
+$('fil').onclick=x=>{const b=x.target.closest('button');if(!b)return;fil=b.dataset.f;const v=E.filter(e=>fil==='t'||e.g===fil);if(!v.some(e=>e.id===sel))sel=v[0].id;cal();$('f-'+fil).focus()};
+$('cal').onclick=x=>{const b=x.target.closest('button');if(!b)return;sel=b.dataset.e;cal();$('e-'+sel).focus()};
+
+$('cam').innerHTML=[
+['Biomarcadores y bioanálisis','Febrero a abril',A,'Responsables de bioanálisis, medicina traslacional y operaciones clínicas','Comprueba en minutos si tu biomarcador ya está cubierto','<a href="https://ardena.com/news/ardena-launches-online-biomarker-catalogue/">Respuesta de un científico en un día laborable</a>','Lista de biomarcadores con presupuesto'],
+['Nanomedicina','Abril a julio',B,'Dirección científica, CMC y formulación','Criba tu formulación gastando muy poco material','<a href="https://ardena.com/news/nanoparticle-screening-with-less-material-ardena-adds-the-knauer-ijm-nanoscaler/">Desde 500 µL por ensayo</a> y planta de 2.200 m² en Oss','Guía para pasar del cribado a GMP y sesión técnica'],
+['Potentes y poco solubles','Septiembre a noviembre',C,'CMC, desarrollo farmacéutico y compras externas','Del principio activo potente a la cápsula dentro del mismo grupo','<a href="https://ardena.com/news/25-years-of-ardena-pamplona/">Fabricación en Oss y formulación en Pamplona, hasta OEB-5</a>','Evaluación de solubilidad y <a href="https://ardena.com/case-studies/">caso de cribado en 4 semanas</a>']
+].map(c=>`<div><div style="background:${c[2]};color:#0b1433;padding:18px;border-radius:6px"><h3 style="margin:0">${c[0]}</h3>${c[1]}</div><dl><dt>Mensaje</dt><dd style="color:var(--ink);font-size:18px">${c[4]}</dd><dt>A quién</dt><dd>${c[3]}</dd><dt>Prueba</dt><dd>${c[5]}</dd><dt>Oferta para captar el lead</dt><dd>${c[6]}</dd></dl></div>`).join('');
+
+// simulador: clave, etiqueta, base, máximo, paso
+const I=[['Presupuesto (€)',[['li','LinkedIn Ads',60000,150000,1000],['go','Google Ads',24000,80000,1000],['vi','Vídeo',18000,50000,1000],['di','Diseño y contenido',15000,50000,1000],['we','Webinars',12000,50000,1000],['fe','Material para ferias',12000,50000,1000],['se','SEO y medición',9000,40000,1000],['re','Reserva',10000,40000,1000]]],
+['LinkedIn Ads',[['cpl','Coste por lead (€)',300,1000,5,50],['lim','Pasan a MQL (%)',30,100,1]]],
+['Google Ads',[['cpc','Coste por clic (€)',8,30,.5,1],['cv','Clics que dejan sus datos (%)',3,15,.1],['gom','Pasan a MQL (%)',40,100,1]]],
+['Webinars',[['wn','Sesiones al año',6,16,1],['wi','Inscritos por sesión',120,400,5],['wm','Pasan a MQL (%)',10,60,1]]],
+['Web y SEO',[['fo','Formularios al mes',10,80,1],['fm','Pasan a MQL (%)',45,100,1]]],
+['Ferias',[['fn','Ferias al año',4,12,1],['fc','Contactos por feria',40,200,5],['fem','Pasan a MQL (%)',25,100,1]]],
+['Después del MQL',[['sq','Aceptados por ventas (%)',35,100,1],['pr','Aceptados con propuesta (%)',50,100,1]]]];
+const D=I.flatMap(x=>x[1]),base=Object.fromEntries(D.map(d=>[d[0],d[2]]));
+const P={base:['Plan base',{},'Las cifras del plan.'],mitad:['Mitad de presupuesto',{li:36000,go:16000,vi:7000,di:6000,we:8000,fe:4000,se:3000,re:0,wn:4,fn:2,fo:8},'80.000 €: anuncios para biomarcadores y nanomedicina, y la tercera campaña solo con contenido orgánico.'],prud:['Resultados prudentes',{cpl:376,lim:25,cpc:10,cv:2.5,gom:35,wi:90,wm:8,fo:8,fm:40,fc:30,fem:20},'El mismo gasto con peores tasas en todos los canales.']};
+let S={...base},T=[];
+const TA=['Obtener los datos de 2026: MQL, origen, conversión y coste por canal','Confirmar los servicios prioritarios y la capacidad disponible en cada planta','Acordar con ventas la definición de MQL y el plazo de respuesta','Comprobar que formularios, anuncios y CRM registran bien el origen de cada lead','Entrevistar a dos expertos de bioanálisis y a uno de nanomedicina','Unificar la cifra de biomarcadores y renovar la página del catálogo','Cerrar tema y ponentes del webinar del 11 de marzo','Recalcular objetivos y presupuesto con los datos reales'];
+const load=d=>{if(!d||typeof d!=='object')return;for(const x of D){const n=Number(d.S?.[x[0]]);if(d.S&&x[0]in d.S&&Number.isFinite(n))S[x[0]]=Math.min(x[3],Math.max(x[5]||0,n))}if(Array.isArray(d.T))T=d.T.filter(i=>Number.isInteger(i)&&i>=0&&i<TA.length)};
+const KEY='ardena-plan-2027';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,T}))}catch{}};
+$('ctl').innerHTML=I.map(([t,a])=>`<fieldset><legend>${t}</legend>${a.map(d=>`<div class="f"><label for="n-${d[0]}">${d[1]}</label><input type="range" id="r-${d[0]}" data-k="${d[0]}" min="${d[5]||0}" max="${d[3]}" step="${d[4]}" aria-label="${t}: ${d[1]}"><input type="number" id="n-${d[0]}" data-k="${d[0]}" min="${d[5]||0}" max="${d[3]}" step="any" inputmode="decimal"></div>`).join('')}</fieldset>`).join('');
+$('pre').innerHTML=Object.entries(P).map(([k,p])=>`<button id="p-${k}" data-p="${k}">${p[0]}</button>`).join('');
+const calc=()=>{const s=S,L=[['Webinars',s.wn*s.wi,s.wm,B],['LinkedIn Ads',s.li/s.cpl,s.lim,A],['Web y SEO',s.fo*12,s.fm,G],['Ferias',s.fn*s.fc,s.fem,Y],['Google Ads',s.go/s.cpc*s.cv/100,s.gom,C]].map(([n,l,p,c])=>({n,l:Math.round(l),m:Math.round(l*p/100+1e-9),c}));
+ const mql=L.reduce((a,x)=>a+x.m,0),leads=L.reduce((a,x)=>a+x.l,0),cost=I[0][1].reduce((a,d)=>a+s[d[0]],0),acc=mql*s.sq/100;return{L,mql,leads,cost,acc,pro:acc*s.pr/100}};
+const bar=(n,v,mx,c)=>`<div class="bar"><span>${n}</span><i style="--k:${c};width:${mx?v/mx*100:0}%"></i><b>${fmt(v)}</b></div>`;
+function sim(skip){for(const d of D){const k=d[0];$('r-'+k).value=S[k];if(skip!=='n-'+k)$('n-'+k).value=S[k]}
+ const r=calc();$('o-mql').textContent=fmt(r.mql);
+ $('kp').innerHTML=[['Gasto externo',fmt(r.cost)+' €'],['Coste por MQL',r.mql?fmt(r.cost/r.mql)+' €':'sin MQL'],['Aceptados por ventas',fmt(r.acc)],['Propuestas',fmt(r.pro)]].map(x=>`<div><b>${x[1]}</b><span class="soft">${x[0]}</span></div>`).join('');
+ const mx=Math.max(...r.L.map(x=>x.m));$('ch').innerHTML=r.L.map(x=>bar(x.n,x.m,mx,x.c)).join('');
+ $('q').innerHTML=[['Marzo',35],['Junio',100],['Septiembre',162],['Diciembre',262]].map(([n,v])=>bar(n,Math.round(r.mql*v/262),r.mql,Y)).join('');
+ let on='';for(const k in P){const t={...base,...P[k][1]},m=D.every(d=>t[d[0]]===S[d[0]]);if(m)on=k;$('p-'+k).setAttribute('aria-pressed',m)}
+ $('pred').textContent=on?P[on][2]:'Escenario propio. Pulsa «Plan base» para volver a las cifras iniciales.'}
+$('ctl').oninput=e=>{const k=e.target.dataset.k,d=D.find(x=>x[0]===k),v=e.target.value;if(v===''||!Number.isFinite(+v))return;S[k]=Math.min(d[3],Math.max(d[5]||0,+v));sim(e.target.id);save()};
+$('ctl').onchange=()=>sim();
+$('pre').onclick=e=>{const b=e.target.closest('button');if(!b)return;S={...base,...P[b.dataset.p][1]};sim();save()};
+$('cop').onclick=async()=>{const r=calc(),t=`Escenario Ardena 2027 (hipótesis)\nMQL: ${fmt(r.mql)}\nLeads: ${fmt(r.leads)}\nGasto externo: ${fmt(r.cost)} €\nCoste por MQL: ${r.mql?fmt(r.cost/r.mql)+' €':'sin MQL'}\nAceptados por ventas: ${fmt(r.acc)}\nPropuestas: ${fmt(r.pro)}\n`+r.L.map(x=>`${x.n}: ${fmt(x.m)} MQL`).join('\n');try{await navigator.clipboard.writeText(t);$('copm').textContent='Copiado'}catch{$('copm').textContent='El navegador no ha permitido copiar'}};
+
+const Q=['La empresa desarrolla fármacos y encaja con el cliente prioritario','La persona trabaja en ciencia, CMC, clínica, compras o dirección','Ha pedido presupuesto o reunión, o ha hecho dos acciones de valor en 90 días'];
+const chk=(p,t,i,c)=>`<label class="chk"><input type="checkbox" id="${p}${i}" data-i="${i}" ${c?'checked':''}><span>${t}</span></label>`;
+$('mq').innerHTML=Q.map((t,i)=>chk('m',t,i,i<2)).join('');
+const FA=['confirmar que la empresa encaja','confirmar el puesto de la persona','una muestra de interés concreta: sigue en la secuencia de correo'];
+const ver=()=>{const f=FA.filter((_,i)=>!$('m'+i).checked);$('ver').innerHTML=f.length?`Todavía no. Falta ${f.join('; ')}.`:'<span style="color:var(--y)">Sí, es un MQL. Ventas debe contactar en un día laborable.</span>'};
+$('mq').onchange=ver;
+const tar=()=>{$('pb').value=T.length;$('tp').textContent=`${T.length} de ${TA.length} tareas hechas. Empieza el 4 de enero de 2027.`};
+$('tl').onchange=e=>{const i=+e.target.dataset.i;T=T.filter(x=>x!==i);if(e.target.checked)T.push(i);tar();save()};
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
+const start=d=>{load(d);if(d?.sel&&E.some(e=>e.id===d.sel))sel=d.sel;cal();sim();ver();$('tl').innerHTML=TA.map((t,i)=>chk('t',t,i,T.includes(i))).join('');tar()};
+window.claude?.hot?.snapshot?.(()=>({S,T,sel}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}</script></body></html>
